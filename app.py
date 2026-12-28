@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, g, redirect, url_for, Response
 from dotenv import load_dotenv
+from waitress import serve
 from google.genai import Client, types
 
 from constants import *
@@ -450,4 +451,5 @@ def logout():
 
     return redirect(url_for("login"))
 
-app.run(host=os.environ.get("HOST", "0.0.0.0"), port=int(os.environ.get("PORT", 8080)), debug=os.environ.get("DEBUG_MODE", "false").lower() == "true")
+if __name__ == "__main__":
+    serve(app, host=os.environ.get("HOST", "0.0.0.0"), port=int(os.environ.get("PORT", 8080)))
